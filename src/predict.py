@@ -1,11 +1,11 @@
-import pickle
+import joblib
 from pathlib import Path
+
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "model" / "model.pkl"
 
-with open(MODEL_PATH, "rb") as f:
-    model = pickle.load(f)
+model = joblib.load(MODEL_PATH)
 
 def predict_loan(data):
     prediction = model.predict([data])[0]
